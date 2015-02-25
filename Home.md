@@ -8,3 +8,4 @@
 7. Theming
 8. [Examples](https://github.com/bitcoinbrisbane/api-doc/wiki/Examples)
 9. HTTP SOAP Examples
+10. Issues
