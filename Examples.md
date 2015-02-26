@@ -129,6 +129,58 @@ $decoded = decode_json($statusResponse->content);
 print "Current order status is: $decoded->{'status'}\n\n";
 ```
 
+## 8.3 PHP
+### 8.3.1 REST
+```PHP
+$arr = array('currency' => 'AUD',
+'amount' => 1000, //Amount in cents
+'reference' => 'TESTORDERID1',
+'description' => 'Products',
+'successURL' => 'http://yoururl.com/success',
+'failureURL' => 'http://yoururl.com/failure');
+$data = json_encode($arr);
+Mage::Log("JSON Encoded order: " . $data);
+$username = 'yourapikey';
+$password = 'your api key password';
+Mage::Log("Username: $username Password: ********");
+$ch = curl_init();
+curl_setopt($ch,CURLOPT_URL,
+'https://rest.test.bitpos.me/services/webpay/order/create');
+curl_setopt($ch, CURLOPT_USERPWD, $username . ":" . $password);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST"); //for updating we have
+to use PUT method.
+curl_setopt($ch, CURLOPT_HTTPHEADER,array('Content-Type:
+application/json'));
+curl_setopt($ch,CURLOPT_POSTFIELDS,$data);
+curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$result = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$resArray = json_decode($result);
+$encodedOrderId = $resArray->{'encodedOrderId'};
+print('BitPOS encoded order id is ' . $encodedOrderId);
+print "Order URL: http://payment.test.bitpos.me/payment.jsp?orderId=" .
+$encodedOrderId . "&frame=1\n\n";
+//Check the order status...
+$ch = curl_init();
+curl_setopt($ch,CURLOPT_URL,
+'https://rest.test.bitpos.me/services/webpay/order/status/' +
+$encodedOrderId);
+curl_setopt($ch, CURLOPT_USERPWD, $username . ":" . $password);
+curl_setopt($ch, CURLOPT_HTTPHEADER,array('Content-Type:
+application/json'));
+curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$result = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$resArray = json_decode($result);
+$status = $resArray->{'status'};
+print "Order status is currently: " . $status;
+```
+
 ## 8.4 c Sharp
 ### 8.4.1 REST
 ```c#
