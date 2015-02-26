@@ -189,26 +189,44 @@ print "Order status is currently: " . $status;
 ## 8.4 c Sharp
 ### 8.4.1 REST
 ```c#
-var httpWebRequest = (HttpWebRequest)WebRequest.Create("https://rest.bitpos.me/services/webpay/order/create");
-httpWebRequest.ContentType = "application/json";
-httpWebRequest.Method = "POST";
-httpWebRequest.Credentials = new NetworkCredential("apikey", "password");
-
-Order order = new Order() { amount = 200, currency = "AUD", reference = "BitcoinBrisbane_1" };
-
-using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+namespace BitPOS.Models
 {
-    string json = JsonConvert.SerializeObject(order);
-    Console.WriteLine(json);
+    public class Order
+    {
+        public string currency { get; set; }
 
-    streamWriter.Write(json);
-    streamWriter.Flush();
-    streamWriter.Close();
+        public Int32 amount { get; set; }
+
+        public String reference { get; set; }
+
+        public String description { get; set; }
+
+        public String successURL { get; set; }
+
+        public String failureURL { get; set; }
+    }
 }
 
-var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+Boolean isTestNet = true;
+
+const String KEY = "your_api_key";
+const String PASSWORD = "your_api_password";
+
+String authorization = String.Format("{0}:{1}", KEY, PASSWORD);
+String base64credentials = Convert.ToBase64String(new ASCIIEncoding().GetBytes(authorization));
+
+BitPOS.Models.Order order = new BitPOS.Models.Order() { amount = 200, currency = "AUD", reference = "BitcoinBrisbane", description="Test Ticket", failureURL="https://www.bitcoinbrisbane.com.au/fail/1", successURL="https://www.bitcoinbrisbane.com.au/greatsuccess/1" };
+String json = JsonConvert.SerializeObject(order);
+
+WebClient webClient = new WebClient();// { Credentials = new NetworkCredential(KEY, PASSWORD) };
+webClient.Headers[HttpRequestHeader.Authorization] = string.Format("Basic {0}", base64credentials);
+webClient.Headers[HttpRequestHeader.ContentType] = "application/json";
+
+if (isTestNet == true)
 {
-    var result = streamReader.ReadToEnd();
+    Use this for test because of SSL issues
+    System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors) { return true; };
 }
+
+String response = webClient.UploadString("https://rest.test.bitpos.me/services/webpay/order/create", json);
 ```
