@@ -138,10 +138,12 @@ $arr = array('currency' => 'AUD',
 'description' => 'Products',
 'successURL' => 'http://yoururl.com/success',
 'failureURL' => 'http://yoururl.com/failure');
+
 $data = json_encode($arr);
 Mage::Log("JSON Encoded order: " . $data);
 $username = 'yourapikey';
 $password = 'your api key password';
+
 Mage::Log("Username: $username Password: ********");
 $ch = curl_init();
 curl_setopt($ch,CURLOPT_URL,
@@ -152,17 +154,20 @@ curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST"); //for updating we have
 to use PUT method.
 curl_setopt($ch, CURLOPT_HTTPHEADER,array('Content-Type:
 application/json'));
-curl_setopt($ch,CURLOPT_POSTFIELDS,$data);
+curl_setopt($ch, CURLOPT_POSTFIELDS,$data);
 curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
 curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
 $result = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $resArray = json_decode($result);
 $encodedOrderId = $resArray->{'encodedOrderId'};
+
 print('BitPOS encoded order id is ' . $encodedOrderId);
 print "Order URL: http://payment.test.bitpos.me/payment.jsp?orderId=" .
 $encodedOrderId . "&frame=1\n\n";
+
 //Check the order status...
 $ch = curl_init();
 curl_setopt($ch,CURLOPT_URL,
