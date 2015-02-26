@@ -8,4 +8,6 @@ Likewise, if the order payment is unsuccessful, BitPOS will redirect you to the 
 
 BitPOS provides a full test environment for you to test with. The test environment is configured to use the Bitcoin Testnet environment, which is a staging area provided by the Bitcoin network for testing purposes. To move from the test platform to production, remove the word "**test**" from all example URLs.
 
+Example, https://rest.test.bitpos.me/services/webpay/order/create becomes https://rest.bitpos.me/services/webpay/order/create
+
 Note:  the SMS token for test is always 111111
