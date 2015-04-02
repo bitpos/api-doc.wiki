@@ -4,4 +4,6 @@ Each API Key is granted certain user selectable privileges that restrict what it
 
 ## 5.1 Generating an API Key
 
-### 5.1.1 Step 1 - 
+### 5.1.1 Step 1 - Go to Administrative Dashboard
+
+In your browser, navigate to
